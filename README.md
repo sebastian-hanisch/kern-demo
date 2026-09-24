@@ -1,5 +1,7 @@
 # 🧮 Kern und Nukleolus – wann ist eine Kostenaufteilung stabil, und welche ist die stabilste?
 
+**[→ Demo live ausprobieren](https://sebastianhanisch-kern-demo.streamlit.app/)**
+
 Achtes Stück der **Spieltheorie-&-Mechanism-Design-Linie** der "Konzepte"-Reihe im Portfolio von
 [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning, und Nachfolger von [shapley-demo](https://sebastianhanisch-shapley-demo.streamlit.app/) im
 zweiten Ast (kooperative Spieltheorie). Dort zeigte sich: der Shapley-Wert kann eine Gruppe von Spediteuren benachteiligen, die allein günstiger führe. Hier wird gefragt, ob es dann
