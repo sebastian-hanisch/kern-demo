@@ -91,7 +91,7 @@ init_session_state_defaults()
 
 with st.sidebar:
     st.header("⚙️ Einstellungen")
-    n_carriers = st.slider("Spediteure", *bounds("n_slider"), key="n_slider", step=C.N_STEP, help="Anzahl der Spediteure mit je einem Stopp. Die Rechnung wächst mit 2^n Koalitionen; auch bei 10 Spediteuren (dem Maximum) dauert die Analyse einschließlich Nukleolus höchstens etwa zwei Sekunden (je nach Rechner).")
+    n_carriers = st.slider("Spediteure", *bounds("n_slider"), key="n_slider", step=C.N_STEP, help="Anzahl der Spediteure mit je einem Stopp. Die Rechnung wächst mit 2^n Koalitionen; auch bei 10 Spediteuren (dem Maximum) dauert die Analyse einschließlich Nukleolus meist unter einer Sekunde, in ungünstigen Fällen einige Sekunden (je nach Rechner).")
     layout = st.selectbox("Lage der Stopps", C.LAYOUTS, key="layout_select", format_func=lambda k: C.LAYOUT_LABELS[k], help="Gleichmäßig im Gebiet verteilt oder um zwei Ballungszentren gruppiert.")
     seed = st.number_input("Zufalls-Seed des Vehikels", *bounds("seed_input"), key="seed_input", step=1, help="Legt die Lage der Stopps fest.")
     st.button("🎲 Neues Vehikel generieren", width="stretch", on_click=randomize_seed)

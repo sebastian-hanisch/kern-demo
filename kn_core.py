@@ -105,13 +105,17 @@ def nucleolus(c, n):
         b_eq_face = np.array([grand] + list(fixed_vals))
         for k in candidates:
             res_k = linprog(M[k], A_ub=A_ub_face, b_ub=b_ub_face, A_eq=A_eq_face, b_eq=b_eq_face, bounds=[(None, None)] * n, method="highs")
-            if res_k.success and M[k] @ res_k.x - rhs[k] >= eps - C.TOL:
+            # Die Fläche ist um TOL aufgeweitet: eine auf ihr feste Koalition kann bis etwa eps - (Zahl der Fesseln) * TOL absinken; ein Vergleich mit genau eps - TOL scheiterte an Rundung
+            if res_k.success and M[k] @ res_k.x - rhs[k] >= eps - 10 * C.TOL:
                 newly.append(k)
         if not newly:
             newly = candidates[:1]
         for k in newly:
-            fixed_rows.append(M[k])
-            fixed_vals.append(rhs[k] + eps)
+            # Nur linear unabhängige Fesseln kommen in die Gleichungen: abhängige sind schon durch die früheren festgelegt, und redundante Gleichungen ließen HiGHS
+            # die Fläche fälschlich als unzulässig melden (dann wurde irgendeine Koalition fixiert und der Nukleolus war falsch)
+            if np.linalg.matrix_rank(np.array([np.ones(n)] + fixed_rows + [M[k]]), tol=1e-9) > len(fixed_rows) + 1:
+                fixed_rows.append(M[k])
+                fixed_vals.append(rhs[k] + eps)
             remaining[k] = False
         levels.append(eps)
         if np.linalg.matrix_rank(np.array([np.ones(n)] + fixed_rows), tol=1e-9) >= n:

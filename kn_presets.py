@@ -100,10 +100,10 @@ def randomize_seed():
 
 
 PRESET_HELP = {
-    "Standardfall (8 Spediteure)": "Gemeinsame Tour 328,7 km. Der Kern ist nicht leer: selbst im besten Fall hat jede Koalition mindestens 15,5 km (4,7 % der Gesamtkosten) Luft. Der Nukleolus liegt im Kern, aber weit vom Shapley-Wert entfernt (Abstand 16,8 % der Gesamtkosten); seine Berechnung braucht 27 lineare Programme.",
-    "Zwei Ballungszentren": "Stopps in zwei Ballungszentren, gemeinsam 152,0 km: der Nukleolus weicht mit 37 % der Gesamtkosten stark vom Shapley-Wert ab (Spediteur 3 trägt 88,2 statt 66,7 km). Die proportionale Aufteilung liegt außerhalb des Kerns.",
+    "Standardfall (8 Spediteure)": "Gemeinsame Tour 328,7 km. Der Kern ist nicht leer: selbst im besten Fall hat jede Koalition mindestens 15,5 km (4,7 % der Gesamtkosten) Luft. Der Nukleolus liegt im Kern, aber weit vom Shapley-Wert entfernt (Abstand 13,8 % der Gesamtkosten); seine Berechnung braucht 22 lineare Programme.",
+    "Zwei Ballungszentren": "Stopps in zwei Ballungszentren, gemeinsam 152,0 km: der Nukleolus weicht mit 11 % der Gesamtkosten vom Shapley-Wert ab (Spediteur 3 trägt 67,3 statt 66,7 km, Spediteur 8 trägt 38,9 statt 37,8 km). Die proportionale Aufteilung liegt außerhalb des Kerns.",
     "Sechs Spediteure": "6 Spediteure, gemeinsam 311,2 km: der Kern hat Luft von mindestens 14,5 km (4,7 %). Nukleolus und Shapley-Wert liegen beide im Kern, unterscheiden sich um 10,8 % der Gesamtkosten.",
     "Shapley nicht im Kern": "Das Vehikel aus shapley-demo, in dem der Shapley-Wert eine Koalition benachteiligt (2,95 km Überschuss): der Kern ist trotzdem nicht leer (Luft 4,7 km) und der Nukleolus liegt in ihm.",
-    "Vier Spediteure": "Nur vier Spediteure, gemeinsam 273,0 km: der Kern lässt Spediteur 2 zwischen sehr verschiedenen Anteilen; der Nukleolus (119,0 km) belastet ihn stärker als der Shapley-Wert (96,8 km). Proportional und gleiche Ersparnis liegen außerhalb des Kerns.",
-    "Drei Spediteure (Kern-Dreieck)": "Drei Spediteure (Seed 57): der Kern ist ein Fünfeck in der Ebene der Anteile. Nukleolus (24,7 / 39,2 / 59,3 km) und Shapley-Wert (17,3 / 48,7 / 57,3 km) liegen beide darin, an verschiedenen Stellen.",
+    "Vier Spediteure": "Nur vier Spediteure, gemeinsam 273,0 km: der Kern lässt Spediteur 2 zwischen 69,6 und 124,7 km; Nukleolus (97,2 km) und Shapley-Wert (96,8 km) liegen hier dicht beieinander (Abstand 0,9 % der Gesamtkosten). Proportional und gleiche Ersparnis liegen außerhalb des Kerns.",
+    "Drei Spediteure (Kern-Dreieck)": "Drei Spediteure (Seed 57): der Kern ist ein Fünfeck in der Ebene der Anteile. Nukleolus (19,3 / 44,7 / 59,3 km) und Shapley-Wert (17,3 / 48,7 / 57,3 km) liegen beide darin, an verschiedenen Stellen.",
 }
