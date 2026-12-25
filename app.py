@@ -72,7 +72,7 @@ with st.expander("So funktionieren Kern und Nukleolus", expanded=True):
 2. **Kern.** Alle Aufteilungen mit Überschuss $\\le 0$ für jede Koalition (und Summe = Gesamtkosten). Ob er leer ist, entscheidet ein lineares Programm: der **Least-Core-Wert** $\\varepsilon^*$ ist der kleinste größte
    Überschuss, den irgendeine Aufteilung erreichen kann. $\\varepsilon^* \\le 0$ heißt: der Kern ist nicht leer (Bondareva-Shapley: der Kern ist genau dann nicht leer, wenn das Spiel "balanciert" ist).
 3. **Nukleolus.** Erst wird der größte Überschuss so klein wie möglich gemacht; alle Koalitionen, die dabei immer genau diesen Überschuss haben, werden festgehalten; mit dem Rest wiederholt sich das für den
-   nächstgrößten Überschuss (Maschler/Peleg/Shapley 1979). Eine Folge linearer Programme, bis die Aufteilung eindeutig ist. Der Nukleolus ist immer eindeutig und liegt im Kern, sobald der Kern nicht leer ist.
+   nächstgrößten Überschuss. Eine Folge linearer Programme (Maschler/Peleg/Shapley 1979, zitiert nach Benedek u. a. 2020), bis die Aufteilung eindeutig ist. Der Nukleolus ist immer eindeutig und liegt im Kern, sobald der Kern nicht leer ist.
         """
     )
 
@@ -135,7 +135,7 @@ st.dataframe(
 )
 dist_rel = float(np.abs(nuc - phi).sum() / a.grand)
 st.caption(f"Die vier Aufteilungen (Nukleolus, Shapley, proportional, gleiche Ersparnis) summieren sich je zu {de(a.grand)} km. Der Nukleolus weicht vom Shapley-Wert um {pct(dist_rel, 1)} der Gesamtkosten ab (Summe der Beträge der Differenzen). "
-           f"Er brauchte {len(a.levels)} lineare Programme (eine Stufe je Überschuss-Niveau).")
+           f"Seine Berechnung durchlief {len(a.levels)} Stufen (Überschuss-Niveaus); jede Stufe löst ein lineares Programm für das Niveau und je eines pro Kandidaten-Koalition.")
 rows_stab = []
 for k in E.METHODS:
     ex, mask, ok = a.stability[k]
@@ -198,7 +198,7 @@ if st.session_state.get("core_on"):
     st.warning(
         f"**Befund:** Der Kern ist in {'allen' if u['nonempty'] == c['nonempty'] == 1 else pct((u['nonempty'] + c['nonempty']) / 2) + ' der'} {u['n_inst'] + c['n_inst']} Instanzen nicht leer (größter Least-Core-Wert {pct(max(u['eps_rel_max'], c['eps_rel_max']), 1)} der Gesamtkosten); im Mittel bleibt "
         f"{pct(-u['eps_rel'], 1)} (gleichmäßig) bzw. {pct(-c['eps_rel'], 1)} (Ballung) Luft. Der Nukleolus liegt in {pct(u['nuc_in_core'])} bzw. {pct(c['nuc_in_core'])} der Fälle im Kern, der Shapley-Wert in {pct(1 - u['shapley_out'])} bzw. "
-        f"{pct(1 - c['shapley_out'])}. Die beiden unterscheiden sich im Mittel um {pct(u['l1'], 0)} bzw. {pct(c['l1'], 0)} der Gesamtkosten. Der Unterschied hat System: der Nukleolus belastet Spediteure mit hohen "
+        f"{pct(1 - c['shapley_out'])}. Die beiden unterscheiden sich im Mittel um {pct(u['l1'], 0)} bzw. {pct(c['l1'], 0)} der Gesamtkosten. Bei {C.CORE_N} Spediteuren hat der Unterschied System: der Nukleolus belastet Spediteure mit hohen "
         f"Alleinkosten weniger und Spediteure mit niedrigen mehr als der Shapley-Wert (mittlere Korrelation zwischen Alleinkosten und Nukleolus − Shapley: {de(u['corr'], 2)} bzw. {de(c['corr'], 2)}). Der Kern ist breit: im Mittel "
         f"{pct(u['width'])} bzw. {pct(c['width'])} der Gesamtkosten je Spediteur."
     )
@@ -219,7 +219,7 @@ if st.session_state.get("scaling_on"):
     st.warning(
         f"**Befund:** Von {lo['n']} auf {hi['n']} Spediteure steigt der Anteil der Instanzen, in denen der Shapley-Wert außerhalb des Kerns liegt, von {pct(lo['shapley_out'])} auf {pct(hi['shapley_out'])} (bei nur {len(C.SCALING_SEEDS)} Instanzen je Zahl eine grobe Schätzung), und der Abstand "
         f"zwischen Nukleolus und Shapley-Wert von {pct(lo['l1'], 1)} auf {pct(hi['l1'], 1)} der Gesamtkosten. {"Der Kern bleibt in allen Instanzen nicht leer" if all(r["nonempty"] == 1 for r in rows_s) else "Der Kern ist nicht immer nicht leer"}; seine Breite je Spediteur sinkt von {pct(lo['width'])} auf "
-        f"{pct(hi['width'])}, und der Nukleolus braucht mehr Stufen ({de(lo['stages'], 1)} auf {de(hi['stages'], 1)} lineare Programme im Mittel)."
+        f"{pct(hi['width'])}, und der Nukleolus braucht mehr Stufen (im Mittel {de(hi['stages'], 1)} statt {de(lo['stages'], 1)})."
     )
 
 st.markdown("---")
@@ -227,7 +227,8 @@ st.markdown("---")
 # --- Experiment 3: Suche nach einem leeren Kern ---------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Kann der Kern leer sein? Eine gezielte Suche")
-st.caption("Potters/Curiel/Tijs (1992) zeigen, dass der Kern eines Traveling-Salesman-Spiels leer sein kann. Hier: Hill Climbing über die Stopp-Koordinaten (Depot fest in der Mitte) mit dem Ziel, den Least-Core-Wert "
+st.caption("Der Kern eines Traveling-Salesman-Spiels kann leer sein: Faigle u. a. (1998) geben dafür ein euklidisches Beispiel mit sechs Spielern an; mit bis zu fünf Spielern ist er nach Kuipers (zitiert nach Faigle u. a.) "
+           "nie leer. Hier: Hill Climbing über die Stopp-Koordinaten (Depot fest in der Mitte) mit dem Ziel, den Least-Core-Wert "
            f"möglichst weit über 0 zu treiben; {C.SEARCH_RESTARTS} Neustarts à {C.SEARCH_STEPS} Schritte für {' und '.join(str(x) for x in C.SEARCH_NS)} Spediteure.")
 if st.button("Nach leerem Kern suchen (dauert etwa 10 Sekunden)", key="search_start"):
     st.session_state["search_on"] = True
@@ -242,8 +243,8 @@ if st.session_state.get("search_on"):
     else:
         st.warning(
             f"**Befund:** Die Suche hebt den Least-Core-Wert von im Mittel {de(100 * start, 1)} % der Gesamtkosten (Zufallsstart) auf höchstens {de(100 * best, 3)} % - "
-            "aber nie über 0: ein leerer Kern wurde nicht gefunden. Das ist keine Aussage über alle Traveling-Salesman-Spiele - die Literatur kennt leere Kerne, und die Suche deckt nur euklidische Instanzen "
-            f"mit einem Stopp je Spediteur und höchstens {max(C.SEARCH_NS)} Spediteuren ab."
+            "aber nie über 0: ein leerer Kern wurde nicht gefunden. Bei 5 Spediteuren kann es keinen geben (Kuipers nach Faigle u. a.), bei 6 gibt es Anordnungen mit leerem Kern, die die Suche hier nicht trifft. "
+            "Ein Lauf ohne Treffer ist also kein Beweis, dass der Kern nie leer ist."
         )
 
 st.markdown("---")
@@ -258,7 +259,7 @@ st.markdown(
 | **Stabil heißt: keine Gruppe würde sich abspalten** | Das ist eine Bedingung an alle $2^n - 1$ Koalitionen; bei 30 Spediteuren gibt es über eine Milliarde davon, und jeder Koalitionswert ist ein Tourenproblem. | Stichprobe/Approximation ([shapley-demo](https://sebastianhanisch-shapley-demo.streamlit.app/)) |
 | **Der Nukleolus ist die beste Aufteilung** | Er stellt die schlechtestgestellte Koalition am besten - das ist eine Fairness-Idee unter vielen und weicht deutlich vom Shapley-Wert ab (Experiment oben). Welche gilt, ist eine Wertfrage. | - |
 | **Alle melden ihre Kosten ehrlich** | Die Koalitionswerte kennt in der Praxis niemand vollständig; wer sie meldet, kann sie verzerren. | Kostenteilung mit Anreizen (Moulin-Shenker, nächstes Stück) |
-| **Einzelner Stopp, Euklid, keine Kapazität** | Mit anderen Kostenstrukturen kann der Kern leer sein (Literatur); in dieser Vehikelfamilie wurde keiner gefunden. | - |
+| **Zufällige Lagen der Stopps** | In den zufälligen Instanzen und in der Suche oben trat kein leerer Kern auf. Gezielt gesetzt gibt es ihn im selben Modell: sechs Stopps (drei 40 km, drei 10 km vom Depot, je im Dreieck, nach Faigle u. a.) haben ε* = +0,8 km. | Least Core (kleinster größter Überschuss) |
 | **Die Kooperation ist einmalig und vertraglich fest** | Über Zeit ändern sich Aufträge und damit die Koalitionswerte; jede Aufteilung müsste neu gerechnet werden. | - |
 """
 )
@@ -277,11 +278,11 @@ $e(S, x) = \sum_{i \in S} x_i - c(S)$.
 
 **Kern.** $\{x : \sum_{i \in N} x_i = c(N),\ e(S, x) \le 0\ \forall S \subsetneq N, S \ne \emptyset\}$.
 
-**Least-Core-Wert.** $\varepsilon^* = \min \{\varepsilon : \sum_i x_i = c(N),\ e(S, x) \le \varepsilon\ \forall S\}$ - ein lineares Programm mit $n + 1$ Variablen und $2^n - 2$ Ungleichungen. Der Kern ist genau dann nicht leer,
+**Least-Core-Wert.** $\varepsilon^* = \min \{\varepsilon : \sum_i x_i = c(N),\ e(S, x) \le \varepsilon\ \forall S \subsetneq N, S \ne \emptyset\}$ - ein lineares Programm mit $n + 1$ Variablen und $2^n - 2$ Ungleichungen. Der Kern ist genau dann nicht leer,
 wenn $\varepsilon^* \le 0$.
 
-**Nukleolus** (Schmeidler 1969). Ordne die Überschüsse $\theta(x) = (e(S_1, x) \ge e(S_2, x) \ge \dots)$; der Nukleolus ist die Aufteilung, die $\theta(x)$ lexikografisch minimiert. Berechnung nach
-Maschler/Peleg/Shapley (1979): Stufe $k$ löst $\min \varepsilon$ unter $e(S, x) \le \varepsilon$ für die noch freien Koalitionen und $e(S, x) = \varepsilon_j$ für die bereits fixierten. Koalitionen, deren Überschuss auf der
+**Nukleolus** (Schmeidler 1969). Ordne die Überschüsse $\theta(x) = (e(S_1, x) \ge e(S_2, x) \ge \dots)$; der Nukleolus ist die Aufteilung, die $\theta(x)$ lexikografisch minimiert. Die Demo rechnet ohne die
+Bedingung, dass keiner mehr zahlt als allein (streng genommen der Prenukleolus); ist der Kern nicht leer, fallen beide zusammen. Berechnung als Folge linearer Programme: Stufe $k$ löst $\min \varepsilon$ unter $e(S, x) \le \varepsilon$ für die noch freien Koalitionen und $e(S, x) = \varepsilon_j$ für die bereits fixierten. Koalitionen, deren Überschuss auf der
 gesamten Lösungsmenge gleich $\varepsilon_k$ ist, werden fixiert (dafür ein LP je Kandidat: ist ihr Überschuss auf der Lösungsmenge nach unten beschränkt durch $\varepsilon_k$?). Wenn die fixierten Gleichungen den Rang $n$ haben,
 ist der Nukleolus eindeutig bestimmt.
 

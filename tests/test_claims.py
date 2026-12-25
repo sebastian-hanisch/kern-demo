@@ -5,8 +5,11 @@ import numpy as np
 import pytest
 
 import kn_constants as C
+import kn_core as K
 import kn_evaluation as E
+import kn_game as G
 import kn_presets as P
+import kn_scenario as S
 
 
 def analyse_preset(name):
@@ -145,3 +148,13 @@ def test_readme_search_numbers():
 def test_readme_core_stages_and_shapley_excess(core_res):
     assert core_res["uniform"]["stages"] == pytest.approx(13.0, abs=2.0) and core_res["clustered"]["stages"] == pytest.approx(12.6, abs=2.0)
     assert core_res["uniform"]["eps_rel_max"] == pytest.approx(-0.0038, abs=0.002) and core_res["clustered"]["eps_rel_max"] == pytest.approx(-0.0033, abs=0.002)
+
+
+def test_hand_placed_six_stops_have_an_empty_core():
+    """README/App: im Modell der Demo (Depot in der Mitte, euklidisch) hat eine von Hand gesetzte Lage mit sechs Stopps einen leeren Kern (Beispiel 2.1 bei Faigle u. a. 1998)."""
+    centre = C.AREA / 2
+    angles = [np.pi / 2 + 2 * np.pi * k / 3 for k in range(3)]
+    xy = np.array([[centre, centre]] + [[centre + r * np.cos(a), centre + r * np.sin(a)] for r in (40.0, 10.0) for a in angles])
+    c, _, _ = G.tsp_values(S.Instance(xy, 0, "uniform").dist())
+    eps, _ = K.least_core(c, 6)
+    assert c[-1] == pytest.approx(225.1, abs=0.05) and eps == pytest.approx(0.79, abs=0.005) and not K.core_nonempty(c, 6)

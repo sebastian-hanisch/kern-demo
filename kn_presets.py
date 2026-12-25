@@ -100,7 +100,7 @@ def randomize_seed():
 
 
 PRESET_HELP = {
-    "Standardfall (8 Spediteure)": "Gemeinsame Tour 328,7 km. Der Kern ist nicht leer: selbst im besten Fall hat jede Koalition mindestens 15,5 km (4,7 % der Gesamtkosten) Luft. Der Nukleolus liegt im Kern, aber weit vom Shapley-Wert entfernt (Abstand 13,8 % der Gesamtkosten); seine Berechnung braucht 22 lineare Programme.",
+    "Standardfall (8 Spediteure)": "Gemeinsame Tour 328,7 km. Der Kern ist nicht leer: selbst im besten Fall hat jede Koalition mindestens 15,5 km (4,7 % der Gesamtkosten) Luft. Der Nukleolus liegt im Kern, aber weit vom Shapley-Wert entfernt (Abstand 13,8 % der Gesamtkosten); seine Berechnung durchläuft 22 Stufen (Überschuss-Niveaus).",
     "Zwei Ballungszentren": "Stopps in zwei Ballungszentren, gemeinsam 152,0 km: der Nukleolus weicht mit 11 % der Gesamtkosten vom Shapley-Wert ab (Spediteur 3 trägt 67,3 statt 66,7 km, Spediteur 8 trägt 38,9 statt 37,8 km). Die proportionale Aufteilung liegt außerhalb des Kerns.",
     "Sechs Spediteure": "6 Spediteure, gemeinsam 311,2 km: der Kern hat Luft von mindestens 14,5 km (4,7 %). Nukleolus und Shapley-Wert liegen beide im Kern, unterscheiden sich um 10,8 % der Gesamtkosten.",
     "Shapley nicht im Kern": "Das Vehikel aus shapley-demo, in dem der Shapley-Wert eine Koalition benachteiligt (2,95 km Überschuss): der Kern ist trotzdem nicht leer (Luft 4,7 km) und der Nukleolus liegt in ihm.",

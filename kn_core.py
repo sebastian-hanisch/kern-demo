@@ -1,10 +1,10 @@
 """Kern, Least-Core und Nukleolus des Kostenspiels der Spediteurs-Kooperation (c(S) = kürzeste Rundtour der Koalition S).
 
 Überschuss einer Koalition S bei der Aufteilung x: e(S, x) = Summe_{i in S} x_i - c(S). Positiv heißt: die Koalition zahlt mehr, als sie allein führe (sie würde sich abspalten).
-- Kern: alle Überschüsse <= 0 (und Summe x = c(N)). Kann leer sein (Potters/Curiel/Tijs 1992).
-- Least-Core-Wert eps*: kleinstes eps, für das alle Überschüsse <= eps zulässig sind. eps* <= 0 <=> der Kern ist nicht leer (Maschler/Peleg/Shapley 1979).
+- Kern: alle Überschüsse <= 0 (und Summe x = c(N)). Kann leer sein (Faigle u. a. 1998: euklidisches Beispiel mit sechs Spielern).
+- Least-Core-Wert eps*: kleinstes eps, für das alle Überschüsse <= eps zulässig sind. eps* <= 0 <=> der Kern ist nicht leer (Shoham/Leyton-Brown, Abschnitt 12.2.3).
 - Nukleolus (Schmeidler 1969): die Aufteilung, die den größten Überschuss minimiert, dann den zweitgrößten, usw. (lexikografisch). Er ist eindeutig, liegt im Kern, wenn der Kern nicht leer ist,
-  und wird hier mit der Folge linearer Programme nach Maschler/Peleg/Shapley berechnet."""
+  und wird hier mit einer Folge linearer Programme berechnet (ohne die Bedingung, dass keiner mehr zahlt als allein: streng genommen der Prenukleolus, bei nicht leerem Kern dasselbe)."""
 
 import numpy as np
 from scipy.optimize import linprog
