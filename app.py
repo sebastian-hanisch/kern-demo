@@ -59,6 +59,19 @@ so gut wie möglich gestellt ist, danach die zweitschlechteste, und so weiter. D
 Kern leer sein kann, und vergleicht den Nukleolus mit dem Shapley-Wert.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kosten-der-sammeltour-teilen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Mehrere Spediteure beliefern je einen Kunden ab demselben Depot. Fahren sie **gemeinsam eine Tour**, müssen sie deren Kosten aufteilen. Eine Aufteilung ist **stabil**, wenn keine Gruppe zusammen mehr zahlt, als ihre eigene Tour kosten würde. Alle stabilen Aufteilungen zusammen heißen **Kern**. Er kann leer sein.
+
+Der **Nukleolus** wählt eine Aufteilung aus: die, bei der die Gruppe mit dem kleinsten Spielraum so viel Spielraum wie möglich hat. Die Demo berechnet ihn, vergleicht ihn mit dem Shapley-Wert und zwei einfachen Regeln. Die Aussagen gelten für das Modell der Demo, nicht für echte Spediteure.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/kosten-der-sammeltour-teilen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Achtes Stück der Linie \"Spieltheorie & Mechanism Design\" der \"Konzepte\"-Reihe, Nachfolger von **shapley-demo** (dasselbe Vehikel: Spediteure teilen die Tour). Die Kosten einer Koalition sind die "
     "Länge ihrer kürzesten Rundtour; wer wie viel zahlt, ist die Frage."
@@ -271,6 +284,25 @@ st.caption(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/kosten-der-sammeltour-teilen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ Spediteure mit je einem Kunden und die Kosten $c(S)$ der kürzesten gemeinsamen Rundtour jeder Gruppe $S$. Gesucht ist eine Aufteilung der Gesamtkosten $c(N)$, bei der die Gruppen mit dem kleinsten Spielraum möglichst viel davon haben.
+
+| Symbol | Bedeutung |
+|---|---|
+| $N$, $n$ | Menge bzw. Zahl der Spediteure |
+| $S$ | eine Gruppe (Koalition) von Spediteuren |
+| $c(S)$ | Länge der kürzesten Rundtour ab Depot durch alle Stopps der Gruppe $S$ |
+| $x_i$ | Anteil von Spediteur $i$ an den Gesamtkosten |
+| $e(S, x)$ | Überschuss: was $S$ bei $x$ zahlt, minus $c(S)$; positiv heißt, die Gruppe zahlt mehr als allein |
+| $\varepsilon^*$ | Least-Core-Wert: der kleinste größte Überschuss, den eine Aufteilung erreichen kann |
+| $\theta(x)$ | alle Überschüsse, absteigend geordnet |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/kosten-der-sammeltour-teilen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Kostenspiel.** Spediteure $N = \{1,\dots,n\}$, Koalitionswert $c(S)$ = Länge der kürzesten Rundtour ab Depot durch alle Stopps in $S$. Überschuss der Koalition $S$ bei der Aufteilung $x$:
